@@ -1,0 +1,282 @@
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fondo general con tonos tierra y animación suave */
+body {
+  min-height: 100vh;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;   /* para que empiece arriba */
+  background: radial-gradient(circle at top, #f5e9d7 0, #c8a57a 40%, #4b3a2b 100%);
+  position: relative;
+  overflow-y: auto;          /* ahora sí puedes hacer scroll */
+}
+
+
+/* Capa de textura suave encima del fondo */
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 6px 6px;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: bgMove 20s linear infinite;
+}
+
+@keyframes bgMove {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-40px, -40px, 0); }
+}
+
+/* Contenedor principal */
+.page-container {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Tarjeta central */
+.card {
+  background: rgba(247, 241, 229, 0.97); /* crema */
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  padding: 28px 24px 26px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  border: 1px solid rgba(139, 115, 85, 0.5);
+  backdrop-filter: blur(6px);
+  animation: cardEnter 1s ease-out;
+}
+
+/* Animación de entrada de la tarjeta */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header con icono de café */
+.coffee-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* Icono de café animado */
+.coffee-icon {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #7b5636, #4b3320);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(44, 29, 17, 0.7);
+  animation: floatMug 3s ease-in-out infinite;
+}
+
+.mug {
+  font-size: 2rem;
+}
+
+/* Vapor del café */
+.steam {
+  position: absolute;
+  width: 6px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.6), transparent);
+  top: -8px;
+  opacity: 0;
+  animation: steamRise 2.5s ease-in-out infinite;
+}
+
+.steam-1 {
+  left: 22px;
+  animation-delay: 0s;
+}
+.steam-2 {
+  left: 32px;
+  animation-delay: 0.4s;
+}
+.steam-3 {
+  left: 42px;
+  animation-delay: 0.8s;
+}
+
+@keyframes floatMug {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1);
+  }
+}
+
+/* Título */
+.card h1 {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 1.4rem;
+  color: #4b3320;
+}
+
+/* Texto */
+.card p {
+  color: #6b5644;
+  line-height: 1.6;
+  margin: 12px 0;
+  font-size: 0.98rem;
+}
+
+.card p strong {
+  font-weight: 600;
+  color: #4b3320;
+}
+
+/* Fotos */
+.photo-main img {
+  width: 100%;
+  border-radius: 18px;
+  margin: 12px 0;
+  object-fit: contain;   /* <--- ahora no se recorta */
+  max-height: 400px;     /* más alto para que se vea completa */
+  background-color: #e8ddcf; /* un fondo suave detrás si la imagen no llena todo */
+  box-shadow: 0 12px 25px rgba(57, 36, 20, 0.5);
+  border: 1px solid rgba(120, 97, 70, 0.7);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+
+.photo-main img:hover,
+.photo-special img:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 18px 35px rgba(57, 36, 20, 0.8);
+}
+
+/* Fila con dos fotos */
+.photo-row {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+
+.photo-row img {
+  width: 50%;
+  border-radius: 14px;
+  object-fit: cover;
+  max-height: 160px;
+  border: 1px solid rgba(120, 97, 70, 0.7);
+  box-shadow: 0 10px 20px rgba(57, 36, 20, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-row img:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px rgba(57, 36, 20, 0.75);
+}
+
+/* Footer */
+.footer {
+  margin-top: 16px;
+  font-size: 0.86rem;
+  color: #8a7a68;
+  letter-spacing: 0.04em;
+}
+
+
+/* Última foto con el mismo estilo que las dos pequeñas */
+.photo-special {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.photo-special img {
+  width: 50%;                 /* igual que las pequeñas */
+  border-radius: 14px;        /* mismo borde */
+  object-fit: cover;
+  max-height: 160px;          /* misma altura que las pequeñas */
+  border: 1px solid rgba(120, 97, 70, 0.7);
+  box-shadow: 0 10px 20px rgba(57, 36, 20, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-special img:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px rgba(57, 36, 20, 0.75);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card {
+    padding: 22px 18px 20px;
+    border-radius: 18px;
+  }
+
+  .photo-row {
+    flex-direction: column;
+  }
+
+  .photo-row img {
+    width: 100%;
+  }
+}
+
+/* Lluvia de cafecitos */
+.coffee-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* para no estorbar clicks */
+  overflow: hidden;
+  z-index: 9999; /* encima de todo */
+}
+
+.coffee {
+  position: absolute;
+  top: -50px;
+  font-size: 24px;
+  animation: fall linear;
+  opacity: 0.9;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh);
+    opacity: 0;
+  }
+}

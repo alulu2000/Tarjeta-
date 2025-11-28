@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Papá</title>
+
+  <!-- Fuente bonita (opcional, pero se mira pro) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="img/1.jpeg">
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+  <div class="background-overlay"></div>
+
+  <main class="page-container">
+    <section class="card">
+
+      <div class="coffee-header">
+        <div class="coffee-icon">
+          <span class="mug">☕</span>
+          <span class="steam steam-1"></span>
+          <span class="steam steam-2"></span>
+          <span class="steam steam-3"></span>
+        </div>
+        <h1>🎉 ¡Feliz Cumpleaños, Papá! 🎉</h1>
+      </div>
+
+      <!-- FOTO PRINCIPAL (OPCIONAL) -->
+      <div class="photo-main">
+        <img src="img/1.jpeg" alt="Foto papá">
+      </div>
+
+      <p>
+        Hoy quería darte algo especial... algo hecho con lo que más me gusta:
+        <strong>crear páginas web</strong>.
+      </p>
+
+      <!-- DOS FOTOS EN FILA (OPCIONAL) -->
+      <div class="photo-row">
+        <img src="img/2.jpeg" alt="Foto 2 con papá">
+        <img src="img/3.jpeg" alt="Foto 3 con papá">
+      </div>
+
+      <p>
+        Gracias por tu amor, tus consejos y por siempre estar ahí para mí.
+        Esta tarjeta la hice con mucho cariño, pensando en ti.
+      </p>
+
+      <!-- FOTO ESPECIAL (OPCIONAL) -->
+      <div class="photo-special">
+        <img src="img/4.jpeg" alt="Foto especial con papá">
+      </div>
+
+      <p>💙 Te quiero mucho, papá. 💙</p>
+
+      <div class="footer">
+        Hecho con ❤️ y código
+      </div>
+    </section>
+  </main>
+  <div class="coffee-rain"></div>
+  <script>
+  function createCoffee() {
+    const coffee = document.createElement("div");
+    coffee.classList.add("coffee");
+    coffee.innerText = "☕"; 
+
+    // Posición aleatoria
+    coffee.style.left = Math.random() * 100 + "vw";
+
+    // Tamaño aleatorio
+    coffee.style.fontSize = (20 + Math.random() * 20) + "px";
+
+    // Duración aleatoria
+    const duration = 3 + Math.random() * 5;
+    coffee.style.animationDuration = duration + "s";
+
+    document.querySelector(".coffee-rain").appendChild(coffee);
+
+    // Eliminar para no saturar memoria
+    setTimeout(() => {
+      coffee.remove();
+    }, duration * 1000);
+  }
+
+  // Crear un cafecito cada 300ms
+  setInterval(createCoffee, 300);
+</script>
+</body>
+</html>
